@@ -1,0 +1,32 @@
+name: Singularity CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  physics-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run General Relativity Physics Verification Suite
+        run: npm test
+
+      - name: Syntax-Check All ES Modules
+        run: |
+          node --check src/physics.js
+          node --check src/shaders.js
+          node --check src/presets.js
+          node --check src/camera.js
+          node --check src/renderer.js
+          node --check src/overlays.js
+          node --check src/app.js

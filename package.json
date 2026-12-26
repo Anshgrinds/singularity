@@ -1,0 +1,23 @@
+{
+  "name": "singularity",
+  "version": "1.0.0",
+  "description": "Zero-dependency real-time General Relativistic black hole ray tracer & gravitational lensing observatory in WebGL2 / GLSL ES 3.0.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/physics.test.mjs",
+    "serve": "npx --yes serve ."
+  },
+  "keywords": [
+    "black-hole",
+    "general-relativity",
+    "ray-tracing",
+    "webgl2",
+    "glsl",
+    "gravitational-lensing",
+    "astrophysics",
+    "kerr-metric",
+    "physics-simulation"
+  ],
+  "author": "Ansh Jha (@Anshgrinds)",
+  "license": "MIT"
+}

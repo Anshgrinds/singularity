@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SINGULARITY — Real-Time General Relativistic Black Hole Ray Tracer</title>
+    <meta name="description" content="Zero-dependency WebGL2 / GLSL ES 3.0 General Relativistic black hole ray tracer with RK4 null-geodesic integration, Kerr frame-dragging, Doppler beaming, EHT 1.3mm radio mode, binary mergers, and live LIGO gravitational wave strain." />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <canvas id="gl-canvas" aria-label="Interactive Real-Time General Relativistic Black Hole Simulation"></canvas>
+
+    <!-- Fallback if WebGL2 is unavailable -->
+    <div id="webgl-fallback" class="fallback-overlay" hidden>
+        <div class="fallback-card">
+            <h1>WebGL2 Required</h1>
+            <p>Your browser or GPU driver does not support WebGL2 / GLSL ES 3.0.</p>
+        </div>
+    </div>
+
+    <!-- Top-Left Observatory Identity & Live Performance Badge -->
+    <header class="hud-top-left hud-element">
+        <div class="brand-card">
+            <div class="brand-row">
+                <span class="brand-dot" aria-hidden="true"></span>
+                <span class="brand-title">SINGULARITY</span>
+                <span class="brand-tag">GR · RK4 · WEBGL2</span>
+            </div>
+            <div class="preset-meta">
+                <strong id="active-preset-name">Gargantua</strong>
+                <span id="active-preset-sub">Interstellar Rapidly Spinning Kerr Black Hole</span>
+            </div>
+        </div>
+        <div class="perf-pill" id="perf-badge" aria-live="off">60 FPS · 16.6 ms</div>
+    </header>
+
+    <!-- Top-Right Quick Action Bar -->
+    <div class="hud-top-right hud-element">
+        <button id="btn-pause" type="button" class="icon-btn" title="Pause / Resume (Space)" aria-label="Pause or resume simulation" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+            </svg>
+        </button>
+        <button id="btn-reset-cam" type="button" class="icon-btn" title="Reset Camera (R)" aria-label="Reset camera">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                <path d="M3 3v5h5"></path>
+            </svg>
+        </button>
+        <button id="btn-snapshot" type="button" class="icon-btn" title="Save PNG Snapshot (S)" aria-label="Save PNG snapshot">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>
+                <circle cx="12" cy="13" r="3"></circle>
+            </svg>
+        </button>
+        <button id="btn-hud" type="button" class="icon-btn" title="Toggle Cinema Mode (H)" aria-label="Hide HUD">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+        </button>
+        <button id="btn-drawer" type="button" class="pill-btn" aria-expanded="false" aria-controls="physics-drawer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" y1="21" x2="4" y2="14"></line>
+                <line x1="4" y1="10" x2="4" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12" y2="3"></line>
+                <line x1="20" y1="21" x2="20" y2="16"></line>
+                <line x1="20" y1="12" x2="20" y2="3"></line>
+                <line x1="2" y1="14" x2="6" y2="14"></line>
+                <line x1="10" y1="8" x2="14" y2="8"></line>
+                <line x1="18" y1="16" x2="22" y2="16"></line>
+            </svg>
+            <span>Physics Lab</span>
+        </button>
+    </div>
+
+    <!-- Scientific Live Overlays (Left Stack) -->
+    <div class="overlay-stack hud-element">
+        <section id="geodesic-card" class="overlay-card" aria-label="Null Geodesic Ray Inspector">
+            <div class="overlay-header">
+                <span>NULL GEODESICS · RK4</span>
+                <span class="overlay-tag">d²u/dφ² + u = 3/2 rₛu²</span>
+            </div>
+            <canvas id="geodesic-canvas" width="300" height="186"></canvas>
+        </section>
+
+        <section id="gw-card" class="overlay-card" aria-label="LIGO Gravitational Wave Strain">
+            <div class="overlay-header">
+                <span>LIGO STRAIN · h₊ / h×</span>
+                <span class="overlay-tag">QUADRUPOLE</span>
+            </div>
+            <canvas id="gw-canvas" width="300" height="106"></canvas>
+        </section>
+    </div>
+
+    <!-- Bottom-Left Live Relativistic Telemetry Readout -->
+    <section class="telemetry-bar hud-element" aria-label="General Relativity Telemetry">
+        <div class="telemetry-item">
+            <span class="t-label">MASS</span>
+            <span class="t-val" id="stat-mass">100.00M M☉</span>
+        </div>
+        <div class="telemetry-item">
+            <span class="t-label">HORIZON rₛ</span>
+            <span class="t-val" id="stat-rs">1.97 AU</span>
+        </div>
+        <div class="telemetry-item">
+            <span class="t-label">KERR ISCO</span>
+            <span class="t-val" id="stat-isco">0.92 rₛ</span>
+        </div>
+        <div class="telemetry-item">
+            <span class="t-label">OBSERVER r</span>
+            <span class="t-val" id="stat-dist">16.20 rₛ</span>
+        </div>
+        <div class="telemetry-item">
+            <span class="t-label">TIME dτ/dt</span>
+            <span class="t-val t-accent" id="stat-dilation">0.9686×</span>
+        </div>
+        <div class="telemetry-item">
+            <span class="t-label">DOPPLER g</span>
+            <span class="t-val t-warm" id="stat-doppler">1.74×</span>
+        </div>
+    </section>
+
+    <!-- Bottom-Center 5-Preset Quick Dock -->
+    <nav id="preset-dock" class="preset-dock hud-element" aria-label="Astrophysical Simulation Presets"></nav>
+
+    <!-- Collapsible Right Physics Lab Drawer -->
+    <aside id="physics-drawer" class="physics-drawer hud-element" aria-hidden="true" aria-label="Relativistic Physics Controls">
+        <div class="drawer-header">
+            <div>
+                <h2>Physics Lab</h2>
+                <p>Real-time Kerr &amp; Radiative Transfer</p>
+            </div>
+            <button id="btn-close-drawer" type="button" class="icon-btn icon-btn-sm" aria-label="Close Physics Lab">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <div class="drawer-body">
+            <div class="ctrl-group">
+                <div class="ctrl-label-row">
+                    <label for="ctrl-spin">Kerr Spin (a*)</label>
+                    <span class="ctrl-val" id="ctrl-spin-val">0.960 a*</span>
+                </div>
+                <input id="ctrl-spin" type="range" min="0" max="0.998" step="0.002" value="0.96" />
+            </div>
+
+            <div class="ctrl-group">
+                <div class="ctrl-label-row">
+                    <label for="ctrl-temp">Disk Peak Temp</label>
+                    <span class="ctrl-val" id="ctrl-temp-val">7,600 K</span>
+                </div>
+                <input id="ctrl-temp" type="range" min="2400" max="20000" step="100" value="7600" />
+            </div>
+
+            <div class="ctrl-group">
+                <div class="ctrl-label-row">
+                    <label for="ctrl-density">Accretion Density</label>
+                    <span class="ctrl-val" id="ctrl-density-val">1.28x</span>
+                </div>
+                <input id="ctrl-density" type="range" min="0.2" max="2.4" step="0.02" value="1.28" />
+            </div>
+
+            <div class="ctrl-group">
+                <div class="ctrl-label-row">
+                    <label for="ctrl-doppler">Doppler Beaming</label>
+                    <span class="ctrl-val" id="ctrl-doppler-val">88%</span>
+                </div>
+                <input id="ctrl-doppler" type="range" min="0" max="1.4" step="0.02" value="0.88" />
+            </div>
+
+            <div class="ctrl-group">
+                <div class="ctrl-label-row">
+                    <label for="ctrl-jets">Relativistic Jets</label>
+                    <span class="ctrl-val" id="ctrl-jets-val">0%</span>
+                </div>
+                <input id="ctrl-jets" type="range" min="0" max="1.6" step="0.02" value="0" />
+            </div>
+
+            <div class="ctrl-group">
+                <div class="ctrl-label-row">
+                    <label for="ctrl-bloom">HDR Bloom</label>
+                    <span class="ctrl-val" id="ctrl-bloom-val">0.92</span>
+                </div>
+                <input id="ctrl-bloom" type="range" min="0" max="2.0" step="0.02" value="0.92" />
+            </div>
+
+            <div class="ctrl-group">
+                <div class="ctrl-label-row">
+                    <label for="ctrl-exposure">Exposure</label>
+                    <span class="ctrl-val" id="ctrl-exposure-val">1.12 EV</span>
+                </div>
+                <input id="ctrl-exposure" type="range" min="0.5" max="2.2" step="0.02" value="1.12" />
+            </div>
+
+            <hr class="drawer-sep" />
+
+            <div class="toggle-list">
+                <label class="toggle-row">
+                    <span>Auto-Orbit Cinema</span>
+                    <input id="toggle-orbit" type="checkbox" checked />
+                </label>
+                <label class="toggle-row">
+                    <span>EHT 1.3mm Radio Mode <kbd>E</kbd></span>
+                    <input id="toggle-eht" type="checkbox" />
+                </label>
+                <label class="toggle-row">
+                    <span>Geodesic Ray Inspector <kbd>G</kbd></span>
+                    <input id="toggle-geodesics" type="checkbox" />
+                </label>
+                <label class="toggle-row">
+                    <span>LIGO GW Oscilloscope <kbd>W</kbd></span>
+                    <input id="toggle-gw" type="checkbox" />
+                </label>
+            </div>
+
+            <hr class="drawer-sep" />
+
+            <div class="ctrl-group">
+                <span class="ctrl-section-title">RK4 Integration Quality</span>
+                <div class="segmented">
+                    <button type="button" data-quality="0">Fast</button>
+                    <button type="button" data-quality="1" class="is-active">Balanced</button>
+                    <button type="button" data-quality="2">Ultra</button>
+                </div>
+            </div>
+
+            <div class="drawer-actions">
+                <button id="btn-record" type="button" class="action-btn">
+                    <span class="rec-dot" aria-hidden="true"></span>
+                    <span>Record WebM</span>
+                </button>
+            </div>
+
+            <p class="shortcut-hint">
+                Drag to orbit · Scroll to dive · <kbd>1-5</kbd> Presets · <kbd>H</kbd> Cinema HUD
+            </p>
+        </div>
+    </aside>
+
+    <!-- Cinema Mode Hint (only shown briefly or unobtrusively when HUD hidden) -->
+    <button class="hud-restore-pill" type="button" onclick="document.body.classList.remove('hud-hidden')" aria-label="Show Observatory HUD">
+        Show HUD (H)
+    </button>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="src/app.js"></script>
+</body>
+</html>

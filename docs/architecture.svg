@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 430" width="1120" height="430">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050811"/>
+      <stop offset="50%" stop-color="#091022"/>
+      <stop offset="100%" stop-color="#04070f"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fde047"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="rose" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="430" rx="18" fill="url(#bg)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Subtle Header -->
+  <circle cx="38" cy="36" r="5" fill="#fbbf24"/>
+  <text x="52" y="41" fill="#f8fafc" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" letter-spacing="2.2">SINGULARITY</text>
+  <text x="195" y="41" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Multi-Pass WebGL2 / GLSL ES 3.0 General Relativistic Ray-Tracing Pipeline</text>
+  <rect x="936" y="23" width="154" height="24" rx="12" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.35)"/>
+  <text x="1013" y="39" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11" font-weight="600">0 DEPENDENCIES</text>
+
+  <!-- Stage 1: Ray Generation & Camera -->
+  <rect x="28" y="74" width="210" height="148" rx="14" fill="#0d1528" stroke="#334155" stroke-width="1.2"/>
+  <rect x="28" y="74" width="210" height="4" rx="2" fill="url(#cyan)"/>
+  <text x="44" y="102" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">STAGE 01 · OBSERVER</text>
+  <text x="44" y="124" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700">Spherical Camera</text>
+  <text x="44" y="146" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">• Damped 3D Orbit + Pinch</text>
+  <text x="44" y="165" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">• Per-Pixel Ray Basis</text>
+  <text x="44" y="184" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">• Live dτ/dt = √(1 - rₛ/r)</text>
+  <text x="44" y="203" fill="#64748b" font-family="ui-monospace, monospace" font-size="10.5">src/camera.js</text>
+
+  <line x1="238" y1="148" x2="274" y2="148" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowGold)"/>
+
+  <!-- Stage 2: RK4 Geodesic Core -->
+  <rect x="278" y="74" width="290" height="148" rx="14" fill="#0d1528" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1.4"/>
+  <rect x="278" y="74" width="290" height="4" rx="2" fill="url(#gold)"/>
+  <text x="294" y="102" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">STAGE 02 · PASS 1 (RGBA16F HDR)</text>
+  <text x="294" y="124" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700">RK4 Null-Geodesic Integrator</text>
+  <text x="294" y="147" fill="#fde047" font-family="ui-monospace, monospace" font-size="11.5">a(r) = -1.5 rₛ |r × v|² / r⁵ · r</text>
+  <text x="294" y="167" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">• Kerr Frame-Dragging Twist (a*)</text>
+  <text x="294" y="185" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">• Adaptive Step Δλ + Exact y=0 Hit</text>
+  <text x="294" y="203" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">• Binary 2-Body + TDE Debris Modes</text>
+
+  <line x1="568" y1="148" x2="604" y2="148" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowGold)"/>
+
+  <!-- Stage 3: Radiative Transfer -->
+  <rect x="608" y="74" width="236" height="148" rx="14" fill="#0d1528" stroke="#334155" stroke-width="1.2"/>
+  <rect x="608" y="74" width="236" height="4" rx="2" fill="url(#rose)"/>
+  <text x="624" y="102" fill="#fb7185" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">STAGE 03 · RADIATIVE</text>
+  <text x="624" y="124" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700">Relativistic Plasma</text>
+  <text x="624" y="146" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">• Novikov-Thorne T(r)</text>
+  <text x="624" y="165" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">• Planck Kelvin → RGB</text>
+  <text x="624" y="184" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">• Doppler Beaming I∝g⁴</text>
+  <text x="624" y="203" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">• Jets + Lensed Skybox</text>
+
+  <line x1="844" y1="148" x2="880" y2="148" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowGold)"/>
+
+  <!-- Stage 4: Multi-Pass HDR Post -->
+  <rect x="884" y="74" width="208" height="148" rx="14" fill="#0d1528" stroke="#334155" stroke-width="1.2"/>
+  <rect x="884" y="74" width="208" height="4" rx="2" fill="url(#cyan)"/>
+  <text x="900" y="102" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">STAGE 04 · PASSES 2–7</text>
+  <text x="900" y="124" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700">HDR Bloom &amp; ACES</text>
+  <text x="900" y="146" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">• Soft-Knee Bright Pass</text>
+  <text x="900" y="165" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">• Dual-Scale 9-Tap Blur</text>
+  <text x="900" y="184" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">• EHT 1.3mm VLBI Mode</text>
+  <text x="900" y="203" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">• ACES Filmic + Dither</text>
+
+  <!-- Bottom Row: Shared GR Core, Scientific Overlays, CI Verification -->
+  <line x1="423" y1="222" x2="423" y2="258" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+  <line x1="726" y1="222" x2="726" y2="258" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+
+  <rect x="28" y="262" width="338" height="138" rx="14" fill="#0b1222" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="46" y="290" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">SHARED PHYSICS MODULE · src/physics.js</text>
+  <text x="46" y="313" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Exact General Relativity Kernel</text>
+  <text x="46" y="335" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">• Bardeen-Press-Teukolsky Kerr ISCO(a*)</text>
+  <text x="46" y="354" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">• Critical Shadow b_crit = 3√3/2 rₛ</text>
+  <text x="46" y="373" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">• Quadrupole Binary GW Strain h₊, h×</text>
+  <text x="46" y="390" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="10.5">Verified in Node.js CI (&lt; 1.5% Einstein Δφ)</text>
+
+  <rect x="391" y="262" width="338" height="138" rx="14" fill="#0b1222" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="409" y="290" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">LIVE CANVAS2D INSTRUMENTS · src/overlays.js</text>
+  <text x="409" y="313" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Real-Time Scientific HUD</text>
+  <text x="409" y="335" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">• 17-Ray Live RK4 Geodesic Inspector</text>
+  <text x="409" y="354" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">• LIGO Dual-Polarization Oscilloscope</text>
+  <text x="409" y="373" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">• Live Time Dilation, Redshift &amp; Doppler</text>
+  <text x="409" y="390" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="10.5">Keys: 1-5 Presets · E EHT · G Geodesics · H HUD</text>
+
+  <rect x="754" y="262" width="338" height="138" rx="14" fill="#0b1222" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="772" y="290" fill="#10b981" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">EXPORT &amp; AUTOMATED VERIFICATION</text>
+  <text x="772" y="313" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Cinema Capture &amp; GitHub Pages</text>
+  <text x="772" y="335" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">• 1-Click Lossless PNG Snapshot (S)</text>
+  <text x="772" y="354" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">• In-Browser 60 FPS WebM Recorder</text>
+  <text x="772" y="373" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">• URL State Sharing (?preset=binary)</text>
+  <text x="772" y="390" fill="#10b981" font-family="ui-monospace, monospace" font-size="10.5">CI: node --test + Auto GitHub Pages Deploy</text>
+</svg>

@@ -1,0 +1,115 @@
+/**
+ * Singularity — Astrophysical Observation Presets
+ */
+
+export const PRESETS = [
+    {
+        id: 'gargantua',
+        name: 'Gargantua',
+        subtitle: 'Interstellar Rapidly Spinning Kerr Black Hole',
+        mode: 0,
+        massSolar: 1.0e8,         // 100 million solar masses
+        spin: 0.96,               // Near-extremal spin a* -> tight ISCO
+        diskInner: 1.48,
+        diskOuter: 11.4,
+        diskTempK: 6100,          // Interstellar warm golden-white accretion disk
+        diskDensity: 1.16,
+        doppler: 0.95,
+        jetPower: 0.0,
+        starBrightness: 0.88,
+        exposure: 1.08,
+        bloomStrength: 0.90,
+        ehtMode: false,
+        showGeodesics: false,
+        showGwScope: false,
+        camera: { theta: 0.38, phi: 0.145, distance: 16.2, fovDeg: 46 },
+    },
+    {
+        id: 'm87',
+        name: 'M87* EHT',
+        subtitle: 'Messier 87 Supermassive Core + Relativistic Jet',
+        mode: 1,
+        massSolar: 6.5e9,         // 6.5 billion solar masses
+        spin: 0.85,
+        diskInner: 1.65,
+        diskOuter: 9.8,
+        diskTempK: 5200,
+        diskDensity: 1.42,
+        doppler: 1.15,
+        jetPower: 1.05,
+        starBrightness: 0.90,
+        exposure: 1.18,
+        bloomStrength: 1.08,
+        ehtMode: false,           // Toggleable to 1.3mm EHT VLBI radio view
+        showGeodesics: false,
+        showGwScope: false,
+        camera: { theta: -0.42, phi: 0.28, distance: 17.5, fovDeg: 48 },
+    },
+    {
+        id: 'sgra',
+        name: 'Sagittarius A*',
+        subtitle: 'Milky Way Galactic Center with Orbiting Flare Hot-Spot',
+        mode: 2,
+        massSolar: 4.3e6,         // 4.3 million solar masses
+        spin: 0.90,
+        diskInner: 1.55,
+        diskOuter: 10.6,
+        diskTempK: 9800,
+        diskDensity: 1.22,
+        doppler: 1.05,
+        jetPower: 0.25,
+        starBrightness: 1.35,
+        exposure: 1.08,
+        bloomStrength: 0.98,
+        ehtMode: false,
+        showGeodesics: false,
+        showGwScope: false,
+        camera: { theta: 0.85, phi: 0.24, distance: 15.6, fovDeg: 46 },
+    },
+    {
+        id: 'binary',
+        name: 'Binary Merger',
+        subtitle: 'Dual Orbiting Black Holes + LIGO Gravitational Waves',
+        mode: 3,
+        massSolar: 6.5e1,         // GW150914-class ~65 solar mass merger
+        spin: 0.68,
+        diskInner: 1.55,
+        diskOuter: 11.2,
+        diskTempK: 11200,
+        diskDensity: 1.20,
+        doppler: 0.95,
+        jetPower: 0.0,
+        starBrightness: 1.20,
+        exposure: 1.14,
+        bloomStrength: 0.96,
+        ehtMode: false,
+        showGeodesics: false,
+        showGwScope: true,
+        camera: { theta: 0.25, phi: 0.42, distance: 19.5, fovDeg: 48 },
+    },
+    {
+        id: 'tde',
+        name: 'Tidal Disruption',
+        subtitle: 'Spaghettified Star Shredded into the Photon Sphere',
+        mode: 4,
+        massSolar: 1.2e7,
+        spin: 0.78,
+        diskInner: 1.75,
+        diskOuter: 9.2,
+        diskTempK: 13500,
+        diskDensity: 0.95,
+        doppler: 1.0,
+        jetPower: 0.55,
+        starBrightness: 1.25,
+        exposure: 1.12,
+        bloomStrength: 1.05,
+        ehtMode: false,
+        showGeodesics: true,
+        showGwScope: false,
+        camera: { theta: -0.65, phi: 0.34, distance: 18.2, fovDeg: 48 },
+    },
+];
+
+export function getPresetById(id) {
+    return PRESETS.find((p) => p.id === id) || PRESETS[0];
+}
